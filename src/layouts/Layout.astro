@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import Analytics from '@vercel/analytics/astro';
+import { getAvailablePaths, resolveLangTarget, splitLangPath } from '../i18n/routes';
 
 interface Props {
   title: string;
@@ -42,13 +43,18 @@ const siteBase = "https://matthewlee-ailog.com";
 const canonicalURL = new URL(Astro.url.pathname, siteBase);
 
 // 다국어 URL 계산 (접두사 /en, /es, /pt 제거 후 각 언어별 클린 경로 매핑)
-let cleanPath = Astro.url.pathname.replace(/^\/(en|es|pt)(\/|$)/, '/');
-if (!cleanPath.startsWith('/')) cleanPath = '/' + cleanPath;
+// 번역본이 실제로 존재하는 경로만 연결하고, 없으면 그 언어의 상위 페이지로 폴백한다.
+const { path: cleanPath } = splitLangPath(Astro.url.pathname);
+const availablePaths = await getAvailablePaths();
+const koTarget = resolveLangTarget(availablePaths, 'ko', cleanPath);
+const enTarget = resolveLangTarget(availablePaths, 'en', cleanPath);
+const esTarget = resolveLangTarget(availablePaths, 'es', cleanPath);
+const ptTarget = resolveLangTarget(availablePaths, 'pt', cleanPath);
 
-const koPath = cleanPath;
-const enPath = cleanPath === '/' ? '/en' : `/en${cleanPath}`;
-const esPath = cleanPath === '/' ? '/es' : `/es${cleanPath}`;
-const ptPath = cleanPath === '/' ? '/pt' : `/pt${cleanPath}`;
+const koPath = koTarget.href;
+const enPath = enTarget.href;
+const esPath = esTarget.href;
+const ptPath = ptTarget.href;
 ---
 
 <!doctype html>
@@ -61,12 +67,12 @@ const ptPath = cleanPath === '/' ? '/pt' : `/pt${cleanPath}`;
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
 
-    <!-- 다국어 SEO (hreflang) 태그 -->
-    <link rel="alternate" hreflang="ko" href={`${siteBase}${koPath}`} />
-    <link rel="alternate" hreflang="en" href={`${siteBase}${enPath}`} />
-    <link rel="alternate" hreflang="es" href={`${siteBase}${esPath}`} />
-    <link rel="alternate" hreflang="pt" href={`${siteBase}${ptPath}`} />
-    <link rel="alternate" hreflang="x-default" href={`${siteBase}${koPath}`} />
+    <!-- 다국어 SEO (hreflang) 태그 — 실제 번역본이 있는 언어만 선언 -->
+    {koTarget.exact && <link rel="alternate" hreflang="ko" href={`${siteBase}${koPath}`} />}
+    {enTarget.exact && <link rel="alternate" hreflang="en" href={`${siteBase}${enPath}`} />}
+    {esTarget.exact && <link rel="alternate" hreflang="es" href={`${siteBase}${esPath}`} />}
+    {ptTarget.exact && <link rel="alternate" hreflang="pt" href={`${siteBase}${ptPath}`} />}
+    <link rel="alternate" hreflang="x-default" href={koTarget.exact ? `${siteBase}${koPath}` : canonicalURL.href} />
 
     <!-- Open Graph / SNS 공유 최적화 -->
     <meta property="og:type" content="website" />
