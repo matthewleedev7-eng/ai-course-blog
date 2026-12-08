@@ -23,195 +23,123 @@ Consult these guides before working on related tasks:
 
 ---
 
-# 🚨 Manager 및 에이전트 통신 프로토콜
+# 🧭 운영 구조 (2026-12-08 개편)
 
-## Manager 주소
-- **Claude Session**: `blog-manager-a9 [bba1c8]` ← **현재 활성** (2026-09-19 context compression)
-- **통신 방식**: SendMessage (Orca Orch 장애로 인한 전환)
-- **Orca Terminal Handle (레거시)**: `term_b634a9b2-9706-4778-a9fd-bee48214bb5f` ⚠️ stale (미사용)
+Scout/Verifier/Writer 다중 에이전트 파이프라인은 **2026-12-08부로 운영 중단**했습니다.
+에이전트 간 자율 통신이 지속적으로 실패했기 때문입니다. 해당 워크트리의 미커밋 파일은
+`~/backups/retired-{Scout,Verifier,Writer}-20261208-1011.tar.gz`에 보관되어 있습니다.
 
-## 통신 규칙
-- **지시 수신**: SendMessage (blog-manager-a9)로부터
-- **완료 보고**: SendMessage (blog-manager-a9)로 전송
-- **모든 작업 보고 원칙**: Manager가 각 하위 에이전트(Scout, Verifier, Writer)에게 지시한 사항은 사소한 작업이라도 완료 시 반드시 Manager에게 보고되어야 합니다.
+## 역할 경계
+
+| 주체 | 담당 | 수정 가능 범위 |
+|---|---|---|
+| **피클 (Pickle, 모바일 AI 봇)** | 뉴스·Matt's Find 콘텐츠 작성, PR 생성, 승인 후 머지 | `src/content/**` 만 |
+| **Manager (Claude Code)** | 사이트 코드·설정, 피클 PR 머지 전 검수, 정기 사이트 점검 | `src/pages`, `src/layouts`, `src/components`, `src/i18n`, `public`, 설정 파일 |
+| **사용자** | 머지 승인, Matt's Find 주제 결정 | 전체 |
+
+- 콘텐츠 폴더 밖의 수정이 필요하면 피클은 사전에 사용자와 협의합니다 (예: PR #10, #11 같은 일괄 링크 수정).
+- Manager는 콘텐츠 파일을 직접 쓰지 않습니다. 검수에서 문제를 찾으면 PR 코멘트로 남기고 피클이 수정합니다.
+
+## 피클 발행 일정 (KST)
+
+| 콘텐츠 | 시각 | 브랜치 규칙 |
+|---|---|---|
+| 정오의 AI 브리핑 | 매일 12:00 | `content/YYYY-MM-DD-news-NN` |
+| Matt's Find | 월·수·금 10:30 | `content/YYYY-MM-DD-special-NN` |
+
+- Manager는 위 시각 전후 30분에는 자신의 PR을 머지하지 않습니다.
+- 편 번호는 피클이 부여하는 번호가 공식 번호입니다 (12/07 기준 뉴스 #22, Matt's Find #08).
 
 ---
 
-# 🚀 Orca Orchestration Configuration
+# 🚀 배포 프로세스
 
-## Active Run
-- **Run ID**: `run_f355a5decad6`
-- **Status**: ✅ Bound to Manager (blog-manager-a9)
-- **Created**: 2026-09-07T07:49:35Z
-- **Last Rebind**: 2026-09-19 11:30:00 (blog-manager-c9 → blog-manager-a9)
-- **Description**: AI Learning Log Pipeline - Scout/Verifier/Writer Orchestration
+## 원칙
+- **`main`에 직접 푸시 금지.** 피클과 Manager 모두 `origin/main` 최신에서 브랜치를 만들고 PR로 머지합니다.
+- `main`에 머지되면 Vercel이 자동 배포합니다 (1~2분).
+- 작업 시작 전 항상 `git fetch origin`으로 최신 상태를 확인합니다.
 
-## Agent Terminal Handles
-- **Scout**: `term_49499122-afa4-4275-b2d6-e710e496ed1a`
-- **Verifier**: `term_45334111-a033-49cd-ab4e-f598eab94237`
-- **Writer**: `writer-f6 [b30ff5]` (cross-session-message)
+## Manager 작업 순서
+```bash
+git fetch origin
+git switch -c <type>/<설명> origin/main
+# 수정 → npm run build 로 빌드 확인
+git push -u origin <type>/<설명>
+gh pr create --base main
+# 사용자 승인 후 머지
+```
 
-## Recovery Protocol (Context Compression)
-When context compression occurs and new Manager session starts:
+## 사이트 확인
+- https://matthewlee-ailog.com 접속 후 변경사항 반영 확인 (1~2분 소요)
 
-1. **Rebind to previous run**:
-   ```bash
-   orca orchestration run-use --id run_f355a5decad6
-   ```
+---
 
-2. **Verify binding**:
-   ```bash
-   orca orchestration run-current
-   # Expected: run_f355a5decad6 AI Learning Log Pipeline...
-   ```
+# 🔍 피클 PR 검수 기준 (Manager)
 
-3. **Check pending messages**:
-   ```bash
-   orca orchestration check --run run_f355a5decad6
-   ```
+피클 PR이 열리면 머지 전에 아래를 확인하고 결과를 PR 코멘트로 남깁니다.
 
-## Communication Asymmetry (Known Issue)
-- **Scout ↔ Manager**: ✅ Orca bidirectional (working)
-- **Manager → Verifier**: ❌ Orca send (terminal_handle_stale)
-- **Verifier → Manager**: ✅ Orca reverse (working)
-- **Writer ↔ Manager**: ✅ cross-session-message bidirectional (working)
-
-**Workaround for Manager → Verifier**: User relay required (cannot send Orca commands directly)
+1. **빌드**: `npm run build` 성공
+2. **포맷**: 아래 뉴스·특집 표준 포맷 준수, 4개 언어 구조 동일
+3. **4개 언어**: 뉴스와 Matt's Find 모두 ko/en/es/pt 4개 파일
+4. **출처**: `sourceUrl`이 기사 직접 링크인지 (홈·카테고리 URL 금지), 링크 응답 정상인지
+5. **중복**: 최근 발행분과 같은 사건·URL 중복 없음
+6. **신선도**: 뉴스는 최근 24~48시간 내 보도
+7. **품질**: 원문 장문 인용 없음, 자체 해설(takeaway) 충실
+8. **범위**: `src/content/**` 밖의 파일 변경 없음
 
 ---
 
 # 📋 뉴스 파일 포맷 (절대 표준)
 
-## ⚠️ 규칙 위반 금지
-
-**뉴스 파일의 포맷은 변경 불가능합니다. 이전 사건들:**
-- 09-09: 포맷이 변경됨 (원인 불명)
-- 09-18: "AI 노온 브리핑" 등 오염된 형식 사용
-- 09-19: Writer 다국어 파일 YAML 구조 오류
-
-## 표준 포맷 (영구 확정)
-
-### title (제목)
+## title
 ```
 title: "정오의 AI 브리핑"
 ```
-- **절대 금지**: 날짜 포함 ("정오의 AI 브리핑 — 2026년 9월 19일")
-- **절대 금지**: 오염된 용어 ("AI 노온 브리핑", "AI 정오 브리핑")
+- **금지**: 날짜 포함 ("정오의 AI 브리핑 — 2026년 9월 19일")
+- **금지**: 오염된 용어 ("AI 노온 브리핑", "AI 정오 브리핑")
 
-### edition (에디션)
+## edition
 ```
-edition: "정오의 AI 브리핑 #21"
+edition: "정오의 AI 브리핑 #22"
 ```
-- 형식: `정오의 AI 브리핑 #[번호]`
-- 번호는 발행 순서
+- 형식: `<언어별 title> #[번호]`, 4개 언어 같은 번호
 
-### date (날짜)
+## date
 ```
-date: "2026-09-19"
+date: "2026-12-07"
 ```
 - 형식: `YYYY-MM-DD`
 
-### 다국어 파일
+## 언어별 title
 ```
-뉴스 (news):        title: "정오의 AI 브리핑"
-영어 (news_en):     title: "AI Noon Briefing"
-스페인어 (news_es): title: "Boletim IA Meio-dia"
+뉴스 (news):          title: "정오의 AI 브리핑"
+영어 (news_en):       title: "AI Noon Briefing"
+스페인어 (news_es):   title: "Boletín AI Mediodía"
 포르투갈어 (news_pt): title: "Boletim IA Meio-dia"
 ```
-- **모든 언어 파일이 동일한 구조 유지**
-- **같은 edition 번호 사용**
+- 파일 경로: `src/content/news{,_en,_es,_pt}/YYYY-MM-DD-noon.md`
+- 파일은 YAML 프론트매터만 포함, 추가 본문 텍스트 금지
+
+## 항목(items) 필수 필드
+`headline`, `category`, `source`, `sourceUrl`, `publishedDate`, `summary`, `takeaway`, `tags`, `relatedCourse`(`title`, `url` — 실제 존재하는 강의만)
 
 ---
 
-# 📋 특집 파일 포맷 (특집)
+# 📋 특집 파일 포맷 (Matt's Find)
 
-## category (카테고리)
 ```
-category: "Matt's Find"  ← 절대 표준
+category: "Matt's Find"   ← 절대 표준
+edition: "Matt's Find #08"
 ```
-- **절대 금지**: "매트의 발견" (한국어 형식)
-- **절대 금지**: 다른 형식 변경
+- **금지**: "매트의 발견" 등 다른 표기
 - **허용**: "주간 인사이트" (별도 카테고리)
-
----
-
-# 🚀 배포 프로세스 (절대 순서)
-
-## 브랜치 구조
-```
-main_latest  ← 작업 브랜치 (Manager/Writer/Verifier가 여기 작업)
-    ↓
-main         ← 배포 브랜치 (Vercel이 감시)
-    ↓
-Vercel 자동 배포 (1-2분)
-```
-
-## 배포 단계
-
-### 1️⃣ main_latest에 커밋 (작업 중)
-```bash
-git add src/content/...
-git commit -m "..."
-git push origin main_latest
-```
-
-### 2️⃣ main에 병합 및 배포
-```bash
-# 원래 저장소 (ai-course-blog)에서:
-git pull origin main_latest
-git push origin main
-# → Vercel 자동 배포 시작
-```
-
-### 3️⃣ 사이트 확인
-- https://ai-course-blog.vercel.app 접속
-- 변경사항 반영 확인 (1-2분 소요)
-
-## ⚠️ 주의
-- **main_latest에만 푸시하면 배포 안 됨**
-- **main에 반드시 병합해야 Vercel이 감지**
-
----
-
-# ✅ Writer 체크리스트
-
-뉴스 파일 생성 시 **반드시** 확인:
-
-## YAML 구조
-- [ ] 파일 시작: `---` ✓
-- [ ] 파일 끝: `---` ✓
-- [ ] title 필드 있음 ✓
-- [ ] date 필드 있음 ✓
-- [ ] edition 필드 있음 ✓
-- [ ] items 필드 있음 ✓
-
-## 각 항목 (headlines)
-- [ ] headline: "..." ✓
-- [ ] category: "..." ✓
-- [ ] source: "..." ✓
-- [ ] sourceUrl: "..." ✓
-- [ ] publishedDate: "..." ✓
-- [ ] summary: [...] ✓
-- [ ] takeaway: "..." ✓
-- [ ] tags: [...] ✓
-- [ ] relatedCourse: ✓
-  - title: "..." ✓
-  - url: "..." ✓
-
-## 다국어 검증
-- [ ] news (한국어): 완료 ✓
-- [ ] news_en (영어): 완료 ✓
-- [ ] news_es (스페인어): 완료 ✓
-- [ ] news_pt (포르투갈어): 완료 ✓
-- [ ] 4개 파일 구조 동일 ✓
-- [ ] 추가 텍스트 없음 ✓
+- **4개 언어 필수**: `src/content/special{,_en,_es,_pt}/YYYY-MM-DD-<slug>.md`
+- `sources` 필드 필수 (비어 있으면 빌드 실패)
+- 인포그래픽은 프론트매터 직후, 첫 섹션 앞에 배치
 
 ---
 
 # 🔑 메모리 = 지침
 
-**중요:** 메모리에 저장된 규칙은:
-- ❌ **참고 사항이 아님**
-- ✅ **반드시 따라야 할 지침**
-
-메모리를 무시하면 같은 실수가 반복됩니다.
+메모리에 저장된 규칙은 참고 사항이 아니라 따라야 할 지침입니다.
+단, 2026-12-08 이전의 Scout/Verifier/Writer·Orca 관련 메모리는 운영 중단으로 더 이상 적용하지 않습니다.
