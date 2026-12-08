@@ -14,11 +14,24 @@ export async function getStaticPaths() {
 const { course } = Astro.props;
 const { Content } = await render(course);
 
+// 구조화 데이터: Course
+const courseLd = {
+  '@type': 'Course',
+  name: course.data.title,
+  description: course.data.description,
+  url: new URL(Astro.url.pathname, 'https://matthewlee-ailog.com').href,
+  sameAs: course.data.url,
+  inLanguage: 'pt',
+  isAccessibleForFree: course.data.isFree,
+  provider: { '@type': 'Organization', name: course.data.provider },
+  ...(course.data.author ? { author: { '@type': 'Person', name: course.data.author } } : {}),
+};
+
 const allCourses = await getCollection('courses_pt');
 const otherCourses = allCourses.filter(c => c.id !== course.id).slice(0, 3);
 ---
 
-<Layout 
+<Layout structuredData={courseLd} 
   title={course.data.title}
   description={course.data.description}
   lang="pt"
