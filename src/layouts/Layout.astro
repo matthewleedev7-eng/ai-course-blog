@@ -323,6 +323,20 @@ const ptPath = ptTarget.href;
           </div>
         </div>
 
+        <!-- AI 활용 고지 -->
+        <p class="mb-6 flex items-start gap-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 px-4 py-3 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+          <span aria-hidden="true">🤖</span>
+          <span>
+            {isPt
+              ? "Os boletins de notícias e os artigos do Matt's Find deste site são redigidos com o auxílio de ferramentas de IA e revisados antes da publicação. Cada notícia traz o link para a fonte original."
+              : isEs
+              ? "Los boletines de noticias y los artículos de Matt's Find de este sitio se redactan con ayuda de herramientas de IA y se revisan antes de publicarse. Cada noticia enlaza a su fuente original."
+              : isEn
+              ? "News briefings and Matt's Find articles on this site are written with the help of AI tools and reviewed before publication. Each news item links to its original source."
+              : "이 사이트의 뉴스 브리핑과 Matt's Find는 AI 도구를 활용해 작성하며, 게시 전 검수를 거칩니다. 각 뉴스의 원문 출처는 항목별 링크로 확인할 수 있습니다."}
+          </span>
+        </p>
+
         <div class="pt-8 border-t border-slate-100 dark:border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
           <p>© 2026 AI Learning Log. {isPt ? "Todos os direitos reservados." : isEs ? "Todos los derechos reservados." : "All rights reserved."}</p>
           <div class="flex items-center gap-4">
