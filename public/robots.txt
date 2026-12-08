@@ -1,4 +1,20 @@
 User-agent: *
 Allow: /
 
+# AI 검색·답변 서비스와 학습용 크롤러: 명시적으로 허용 (2026-12-08 운영 정책)
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: ClaudeBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+Allow: /
+
 Sitemap: https://matthewlee-ailog.com/sitemap-index.xml
+
+# AI용 사이트 안내: https://matthewlee-ailog.com/llms.txt
