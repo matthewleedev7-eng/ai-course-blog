@@ -10,6 +10,8 @@ const sortedGuides = guides.sort((a, b) => (b.data.featured ? 1 : 0) - (a.data.f
   title="실전 LLM 오픈북 & 글로벌 핸드북 서재 | AI 러닝로그"
   description="동영상 강의보다 빠른 완독! 실전 코드와 챕터별 해설이 담긴 한국어 위키독스 및 글로벌 영문 오픈북(Hugging Face, Meta)을 엄선했습니다."
 >
+  <!-- 미완성 섹션: 공개 전까지 검색 제외 (docs/planned-sections.md 참고) -->
+  <meta slot="head" name="robots" content="noindex, follow" />
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
     <!-- 로컬 테스트 모드 알림 -->
     <div class="mb-6 p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-800 dark:text-amber-300 flex items-center justify-between text-xs sm:text-sm">
