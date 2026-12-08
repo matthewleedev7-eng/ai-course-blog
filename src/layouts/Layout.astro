@@ -8,13 +8,20 @@ interface Props {
   description?: string;
   image?: string;
   lang?: 'ko' | 'en' | 'es' | 'pt';
+  /** 페이지별 구조화 데이터 (Course, Article 등). 사이트 공통 WebSite·Organization과 함께 출력된다. */
+  structuredData?: Record<string, unknown> | Record<string, unknown>[];
 }
 
 const {
-  title,
+  title: rawTitle,
   image = "/og-image.png",
   lang = "ko",
+  structuredData,
 } = Astro.props;
+
+// 페이지 제목 끝의 브랜드명은 siteName에 이미 들어 있으므로 제거해 중복을 막는다.
+// 예: "블로그 소개 | AI 러닝로그" → "블로그 소개" (최종: "블로그 소개 | AI 러닝로그 | 무료 AI 강의 & 독학 가이드")
+const title = rawTitle.replace(/\s*\|\s*(AI 러닝로그|AI Learning Log)\s*$/, '');
 
 const isEn = lang === 'en';
 const isEs = lang === 'es';
@@ -55,6 +62,32 @@ const koPath = koTarget.href;
 const enPath = enTarget.href;
 const esPath = esTarget.href;
 const ptPath = ptTarget.href;
+
+// 구조화 데이터(JSON-LD): 모든 페이지에 WebSite·Organization, 페이지가 넘긴 데이터는 함께 @graph로 출력
+const homeUrl = `${siteBase}${isPt ? '/pt/' : isEs ? '/es/' : isEn ? '/en/' : '/'}`;
+const organizationLd = {
+  '@type': 'Organization',
+  '@id': `${siteBase}/#organization`,
+  name: isKo ? 'AI 러닝로그' : 'AI Learning Log',
+  alternateName: isKo ? 'AI Learning Log' : 'AI 러닝로그',
+  url: `${siteBase}/`,
+  logo: `${siteBase}/favicon.svg`,
+  email: 'matthew.lee.dev7@gmail.com',
+};
+const websiteLd = {
+  '@type': 'WebSite',
+  '@id': `${homeUrl}#website`,
+  name: isKo ? 'AI 러닝로그' : 'AI Learning Log',
+  url: homeUrl,
+  description: defaultDescription,
+  inLanguage: lang,
+  publisher: { '@id': `${siteBase}/#organization` },
+};
+const pageLd = structuredData ? (Array.isArray(structuredData) ? structuredData : [structuredData]) : [];
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [organizationLd, websiteLd, ...pageLd],
+}).replace(/</g, '\\u003c');
 ---
 
 <!doctype html>
@@ -86,6 +119,9 @@ const ptPath = ptTarget.href;
     <meta name="twitter:title" content={`${title} | ${siteName}`} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={image} />
+
+    <!-- 구조화 데이터 (사이트 공통 + 페이지별) -->
+    <script type="application/ld+json" set:html={jsonLd} />
 
     <!-- 페이지별 추가 head 콘텐츠 (예: JSON-LD) -->
     <slot name="head" />
