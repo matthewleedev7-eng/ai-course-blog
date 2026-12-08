@@ -80,6 +80,7 @@ gh pr create --base main
 
 1. **빌드**: `npm run build` 성공
 2. **포맷**: 아래 뉴스·특집 표준 포맷 준수, 4개 언어 구조 동일
+   - `relatedCourse`는 선택 항목. 없으면 통과, 있으면 실제 존재하는 강의인지 확인
 3. **4개 언어**: 뉴스와 Matt's Find 모두 ko/en/es/pt 4개 파일
 4. **출처**: `sourceUrl`이 기사 직접 링크인지 (홈·카테고리 URL 금지), 링크 응답 정상인지
 5. **중복**: 최근 발행분과 같은 사건·URL 중복 없음
@@ -120,8 +121,9 @@ date: "2026-12-07"
 - 파일 경로: `src/content/news{,_en,_es,_pt}/YYYY-MM-DD-noon.md`
 - 파일은 YAML 프론트매터만 포함, 추가 본문 텍스트 금지
 
-## 항목(items) 필수 필드
-`headline`, `category`, `source`, `sourceUrl`, `publishedDate`, `summary`, `takeaway`, `tags`, `relatedCourse`(`title`, `url` — 실제 존재하는 강의만)
+## 항목(items) 필드
+- 필수: `headline`, `category`, `source`, `sourceUrl`, `publishedDate`, `summary`, `takeaway`, `tags`
+- 선택: `relatedCourse`(`title`, `url`) — 주제에 맞는 강의가 있을 때만 넣습니다. 넣는다면 저장소에 실제로 있는 강의여야 하고(해당 언어 courses 폴더), 4개 언어에서 같은 항목에 같은 강의를 연결합니다. 맞는 강의가 없으면 억지로 넣지 않습니다.
 
 ---
 
