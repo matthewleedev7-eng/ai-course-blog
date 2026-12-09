@@ -7,6 +7,8 @@ interface Props {
   title: string;
   description?: string;
   image?: string;
+  /** 홈 화면이면 true: 제목을 "브랜드 | 문구" 순서로 출력한다. */
+  home?: boolean;
   lang?: 'ko' | 'en' | 'es' | 'pt';
   /** 페이지별 구조화 데이터 (Course, Article 등). 사이트 공통 WebSite·Organization과 함께 출력된다. */
   structuredData?: Record<string, unknown> | Record<string, unknown>[];
@@ -15,12 +17,13 @@ interface Props {
 const {
   title: rawTitle,
   image = "/og-image.png",
+  home = false,
   lang = "ko",
   structuredData,
 } = Astro.props;
 
-// 페이지 제목 끝의 브랜드명은 siteName에 이미 들어 있으므로 제거해 중복을 막는다.
-// 예: "블로그 소개 | AI 러닝로그" → "블로그 소개" (최종: "블로그 소개 | AI 러닝로그 | 무료 AI 강의 & 독학 가이드")
+// 페이지 제목 끝의 브랜드명은 아래에서 붙이므로 제거해 중복을 막는다.
+// 예: "블로그 소개 | AI 러닝로그" → "블로그 소개" (최종: "블로그 소개 | AI 러닝로그")
 const title = rawTitle.replace(/\s*\|\s*(AI 러닝로그|AI Learning Log)\s*$/, '');
 
 const isEn = lang === 'en';
@@ -38,16 +41,14 @@ const defaultDescription = isPt
 
 const description = Astro.props.description || defaultDescription;
 
-const siteName = isPt
-  ? "AI Learning Log | Cursos Gratuitos de IA"
-  : isEs 
-  ? "AI Learning Log | Cursos Gratuitos de IA" 
-  : isEn 
-  ? "AI Learning Log | Curated Free AI Courses" 
-  : "AI 러닝로그 | 무료 AI 강의 & 독학 가이드";
+// 브라우저·검색 결과 제목: 페이지 제목 + 브랜드 한 번만 (홈은 브랜드를 앞에)
+const brand = isKo ? "AI 러닝로그" : "AI Learning Log";
+const fullTitle = home ? `${brand} | ${title}` : `${title} | ${brand}`;
 
 const siteBase = "https://matthewlee-ailog.com";
 const canonicalURL = new URL(Astro.url.pathname, siteBase);
+// SNS 미리보기 이미지는 절대 URL이어야 한다 (상대 경로는 카카오톡·페이스북 등이 읽지 못함)
+const imageURL = new URL(image, siteBase).href;
 
 // 다국어 URL 계산 (접두사 /en, /es, /pt 제거 후 각 언어별 클린 경로 매핑)
 // 번역본이 실제로 존재하는 경로만 연결하고, 없으면 그 언어의 상위 페이지로 폴백한다.
@@ -96,7 +97,7 @@ const jsonLd = JSON.stringify({
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>{title} | {siteName}</title>
+    <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
 
@@ -110,15 +111,18 @@ const jsonLd = JSON.stringify({
     <!-- Open Graph / SNS 공유 최적화 -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalURL} />
-    <meta property="og:title" content={`${title} | ${siteName}`} />
+    <meta property="og:site_name" content={brand} />
+    <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={image} />
+    <meta property="og:image" content={imageURL} />
+    {image === "/og-image.png" && <meta property="og:image:width" content="1200" />}
+    {image === "/og-image.png" && <meta property="og:image:height" content="630" />}
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={`${title} | ${siteName}`} />
+    <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={image} />
+    <meta name="twitter:image" content={imageURL} />
 
     <!-- 구조화 데이터 (사이트 공통 + 페이지별) -->
     <script type="application/ld+json" set:html={jsonLd} />
