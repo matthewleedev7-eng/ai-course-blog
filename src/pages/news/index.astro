@@ -234,7 +234,7 @@ const schemaJson = {
             <!-- 하단 태그 및 복사 버튼 -->
             <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800/60 flex items-center justify-between gap-2 flex-wrap">
               <div class="flex items-center gap-1.5 flex-wrap">
-                <span class="text-[11px] text-slate-400 font-medium mr-1">📅 {newsBlock.data.date}호</span>
+                <a href={`/news/${newsBlock.data.date}/`} class="text-[11px] text-slate-400 hover:text-blue-600 font-medium mr-1 underline decoration-dotted">📅 {newsBlock.data.date}호</a>
                 {item.tags.map((tag) => (
                   <span class="text-[11px] px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">
                     #{tag}
@@ -278,6 +278,22 @@ const schemaJson = {
     </section>
 
     <!-- 검색 결과 없음 안내 -->
+    <!-- 날짜별 브리핑 아카이브 (각 호의 독립 페이지 링크) -->
+    <section class="mt-12" aria-labelledby="news-archive-heading">
+      <h2 id="news-archive-heading" class="text-lg font-bold text-slate-900 dark:text-white">📚 지난 호 모아보기</h2>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">날짜별 브리핑 페이지로 바로 가기</p>
+      <ul class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2">
+        {sortedNews.map((news) => (
+          <li>
+            <a href={`/news/${news.data.date}/`} class="flex items-center justify-between gap-3 px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-blue-500/50 text-sm transition-colors">
+              <span class="font-semibold text-slate-800 dark:text-slate-200">{news.data.edition}</span>
+              <span class="text-xs text-slate-400">{news.data.date}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
     <div id="no-search-results" class="hidden text-center py-16">
       <div class="text-4xl mb-3">🔍</div>
       <h3 class="text-base font-bold text-slate-800 dark:text-slate-200">검색 결과가 없습니다</h3>

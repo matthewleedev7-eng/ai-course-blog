@@ -1,0 +1,201 @@
+---
+/**
+ * 정오의 AI 브리핑 하루치(1호)를 독립 페이지로 렌더링한다.
+ * /news/YYYY-MM-DD/ (ko), /en|es|pt/news/YYYY-MM-DD/ 라우트가 공통으로 사용한다.
+ * 항목별 페이지는 만들지 않는다(얇은 콘텐츠 방지) — 하루 1페이지.
+ */
+import Layout from '../layouts/Layout.astro';
+import type { Lang } from '../i18n/routes';
+
+interface NewsItem {
+  headline: string;
+  category: string;
+  source: string;
+  sourceUrl: string;
+  publishedDate?: string;
+  summary: string[];
+  takeaway: string;
+  tags: string[];
+  relatedCourse?: { title: string; url: string };
+}
+
+interface Edition {
+  title: string;
+  date: string;
+  edition: string;
+  description?: string;
+  items: NewsItem[];
+}
+
+interface Props {
+  lang: Lang;
+  entry: Edition;
+  prev?: { date: string; edition: string };
+  next?: { date: string; edition: string };
+}
+
+const { lang, entry, prev, next } = Astro.props;
+
+const L = {
+  ko: {
+    home: '홈', list: '정오의 AI 뉴스', source: '출처', published: '원문 발행', readSource: '원문 기사 보러가기',
+    highlights: '핵심 3줄 요약', course: '추천 무료 강의', goCourse: '강의 보러가기',
+    prev: '이전 호', next: '다음 호', all: '전체 뉴스 목록으로', pubAt: '발행', items: (n: number) => `오늘의 뉴스 ${n}건`,
+    note: '각 항목은 원문 기사를 바탕으로 요약하고, 학습자 관점의 해설을 덧붙였습니다. 사실 확인은 원문 링크에서 할 수 있습니다.',
+  },
+  en: {
+    home: 'Home', list: 'Daily AI News', source: 'Source', published: 'Published', readSource: 'Read the original',
+    highlights: 'Key highlights', course: 'Recommended free course', goCourse: 'View course',
+    prev: 'Previous edition', next: 'Next edition', all: 'All news', pubAt: 'Published', items: (n: number) => `${n} stories today`,
+    note: 'Each story is summarized from the original article, with commentary for learners. Follow the source link to check the facts.',
+  },
+  es: {
+    home: 'Inicio', list: 'Noticias de IA', source: 'Fuente', published: 'Publicado', readSource: 'Leer el original',
+    highlights: 'Puntos clave', course: 'Curso gratuito recomendado', goCourse: 'Ver curso',
+    prev: 'Edición anterior', next: 'Edición siguiente', all: 'Todas las noticias', pubAt: 'Publicado', items: (n: number) => `${n} noticias hoy`,
+    note: 'Cada noticia se resume a partir del artículo original, con un comentario para quien aprende. Puedes verificar los datos en el enlace a la fuente.',
+  },
+  pt: {
+    home: 'Início', list: 'Notícias de IA', source: 'Fonte', published: 'Publicado', readSource: 'Ler o original',
+    highlights: 'Pontos-chave', course: 'Curso gratuito recomendado', goCourse: 'Ver curso',
+    prev: 'Edição anterior', next: 'Próxima edição', all: 'Todas as notícias', pubAt: 'Publicado', items: (n: number) => `${n} notícias hoje`,
+    note: 'Cada notícia é resumida a partir do artigo original, com um comentário para quem está aprendendo. Confira os fatos no link da fonte.',
+  },
+}[lang];
+
+const prefix = lang === 'ko' ? '' : `/${lang}`;
+const listHref = `${prefix}/news/`;
+const homeHref = prefix === '' ? '/' : `${prefix}/`;
+
+const pageTitle = `${entry.edition} · ${entry.date}`;
+const description =
+  entry.description ||
+  entry.items.map((it) => it.headline).join(' / ').slice(0, 150);
+
+const siteBase = 'https://matthewlee-ailog.com';
+const pageUrl = new URL(Astro.url.pathname, siteBase).href;
+const newsArticleLd = {
+  '@type': 'NewsArticle',
+  headline: pageTitle,
+  description,
+  datePublished: `${entry.date}T12:00:00+09:00`,
+  inLanguage: lang,
+  mainEntityOfPage: pageUrl,
+  image: `${siteBase}/og-image.png`,
+  author: { '@id': `${siteBase}/#organization` },
+  publisher: { '@id': `${siteBase}/#organization` },
+  keywords: [...new Set(entry.items.flatMap((it) => it.tags))].join(', '),
+  citation: entry.items.map((it) => it.sourceUrl),
+};
+const breadcrumbLd = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: L.home, item: `${siteBase}${homeHref}` },
+    { '@type': 'ListItem', position: 2, name: L.list, item: `${siteBase}${listHref}` },
+    { '@type': 'ListItem', position: 3, name: entry.date, item: pageUrl },
+  ],
+};
+---
+
+<Layout lang={lang} title={pageTitle} description={description} structuredData={[newsArticleLd, breadcrumbLd]}>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <nav class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 mb-6">
+      <a href={homeHref} class="hover:text-blue-600 transition-colors">{L.home}</a>
+      <span>/</span>
+      <a href={listHref} class="hover:text-blue-600 transition-colors">{L.list}</a>
+      <span>/</span>
+      <span class="text-slate-800 dark:text-slate-200 font-medium">{entry.date}</span>
+    </nav>
+
+    <header class="text-center py-6 border-b border-slate-200 dark:border-slate-800">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-blue-100 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800/60 mb-4">
+        <span>☀️</span>
+        <span>{entry.edition}</span>
+      </div>
+      <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+        {entry.title} <span class="text-blue-600 dark:text-blue-400">· {entry.date}</span>
+      </h1>
+      {entry.description && (
+        <p class="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-2xl mx-auto leading-relaxed">{entry.description}</p>
+      )}
+      <p class="mt-3 text-xs text-slate-500 dark:text-slate-400">
+        🕒 {L.pubAt}: <time datetime={`${entry.date}T12:00:00+09:00`}>{entry.date} 12:00 KST</time> · {L.items(entry.items.length)}
+      </p>
+    </header>
+
+    <section class="mt-8 space-y-6">
+      {entry.items.map((item) => (
+        <article class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm overflow-hidden">
+          <div class="flex items-center justify-between gap-2 flex-wrap mb-3.5">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 border border-blue-100 dark:border-blue-900/50">
+                {item.category}
+              </span>
+              <span class="text-xs font-medium text-slate-500 dark:text-slate-400">
+                {L.source}: <strong>{item.source}</strong>
+              </span>
+              {item.publishedDate && (
+                <span class="text-xs text-slate-400 dark:text-slate-500">• {L.published}: <strong class="text-slate-600 dark:text-slate-300">{item.publishedDate}</strong></span>
+              )}
+            </div>
+            <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-1 rounded-lg text-xs font-semibold text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/40 transition-colors">
+              {L.readSource} ↗
+            </a>
+          </div>
+
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white leading-snug">{item.headline}</h2>
+
+          <div class="mt-4 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800/80">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">📌 {L.highlights}</div>
+            <ul class="space-y-2 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+              {item.summary.map((line) => (
+                <li class="flex items-start gap-2"><span class="text-blue-500 font-bold shrink-0 mt-0.5">•</span><span>{line}</span></li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="mt-3.5 p-3.5 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-900/50 text-sm text-indigo-900 dark:text-indigo-200 leading-relaxed font-medium">
+            {item.takeaway}
+          </div>
+
+          <div class="mt-4 flex items-center gap-1.5 flex-wrap">
+            {item.tags.map((tag) => (
+              <span class="text-[11px] px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">#{tag}</span>
+            ))}
+          </div>
+
+          {item.relatedCourse && (
+            <div class="mt-4 -mx-6 -mb-6 sm:-mx-8 sm:-mb-8 p-4 bg-gradient-to-r from-blue-50/80 to-indigo-50/80 dark:from-blue-950/30 dark:to-indigo-950/30 border-t border-blue-100 dark:border-blue-900/40 flex items-center justify-between gap-3 flex-wrap">
+              <span class="text-xs font-bold text-blue-950 dark:text-blue-200">🎓 {L.course}: {item.relatedCourse.title}</span>
+              <a href={item.relatedCourse.url} class="px-3 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-all">{L.goCourse} →</a>
+            </div>
+          )}
+        </article>
+      ))}
+    </section>
+
+    <p class="mt-8 text-xs text-slate-500 dark:text-slate-400 leading-relaxed">{L.note}</p>
+
+    <nav class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+      <div>
+        {prev && (
+          <a href={`${prefix}/news/${prev.date}/`} class="block p-4 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-blue-500/50 transition-colors">
+            <span class="block text-xs text-slate-400">← {L.prev}</span>
+            <span class="font-semibold text-slate-800 dark:text-slate-200">{prev.edition}</span>
+          </a>
+        )}
+      </div>
+      <a href={listHref} class="flex items-center justify-center p-4 rounded-2xl bg-slate-100 dark:bg-slate-800 font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+        📂 {L.all}
+      </a>
+      <div>
+        {next && (
+          <a href={`${prefix}/news/${next.date}/`} class="block p-4 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-blue-500/50 transition-colors text-right">
+            <span class="block text-xs text-slate-400">{L.next} →</span>
+            <span class="font-semibold text-slate-800 dark:text-slate-200">{next.edition}</span>
+          </a>
+        )}
+      </div>
+    </nav>
+  </div>
+</Layout>

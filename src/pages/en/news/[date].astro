@@ -1,0 +1,21 @@
+---
+import { getCollection } from 'astro:content';
+import NewsEditionPage from '../../../components/NewsEditionPage.astro';
+
+// 정오의 AI 브리핑 하루치 독립 페이지 (날짜별 1페이지)
+export async function getStaticPaths() {
+  const editions = (await getCollection('news_en')).sort((a, b) => a.data.date.localeCompare(b.data.date));
+  return editions.map((entry, i) => ({
+    params: { date: entry.data.date },
+    props: {
+      entry: entry.data,
+      prev: i > 0 ? { date: editions[i - 1].data.date, edition: editions[i - 1].data.edition } : undefined,
+      next: i < editions.length - 1 ? { date: editions[i + 1].data.date, edition: editions[i + 1].data.edition } : undefined,
+    },
+  }));
+}
+
+const { entry, prev, next } = Astro.props;
+---
+
+<NewsEditionPage lang="en" entry={entry} prev={prev} next={next} />

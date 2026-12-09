@@ -235,7 +235,7 @@ const schemaJson = {
             <!-- Tags & Actions -->
             <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800/60 flex items-center justify-between gap-2 flex-wrap">
               <div class="flex items-center gap-1.5 flex-wrap">
-                <span class="text-[11px] text-slate-400 font-medium mr-1">📅 Edición {newsBlock.data.date}</span>
+                <a href={`/es/news/${newsBlock.data.date}/`} class="text-[11px] text-slate-400 hover:text-blue-600 font-medium mr-1 underline decoration-dotted">📅 Edición {newsBlock.data.date}</a>
                 {item.tags.map((tag) => (
                   <span class="text-[11px] px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">
                     #{tag}
@@ -277,6 +277,22 @@ const schemaJson = {
       ))}
 
       <!-- Empty State -->
+    <!-- 날짜별 브리핑 아카이브 (각 호의 독립 페이지 링크) -->
+    <section class="mt-12" aria-labelledby="news-archive-heading">
+      <h2 id="news-archive-heading" class="text-lg font-bold text-slate-900 dark:text-white">📚 Ediciones anteriores</h2>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Abre el boletín de cada día en su propia página</p>
+      <ul class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2">
+        {sortedNews.map((news) => (
+          <li>
+            <a href={`/es/news/${news.data.date}/`} class="flex items-center justify-between gap-3 px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-blue-500/50 text-sm transition-colors">
+              <span class="font-semibold text-slate-800 dark:text-slate-200">{news.data.edition}</span>
+              <span class="text-xs text-slate-400">{news.data.date}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
       <div id="no-search-results" class="hidden py-16 text-center rounded-3xl border border-dashed border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-8">
         <div class="w-12 h-12 mx-auto rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400 mb-3">
           🔍
