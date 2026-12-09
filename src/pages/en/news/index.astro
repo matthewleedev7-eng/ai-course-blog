@@ -5,6 +5,8 @@ import { getCollection } from 'astro:content';
 const allNews = await getCollection('news_en');
 // Sort by date descending (newest first)
 const sortedNews = allNews.sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime());
+// 목록 페이지는 최근 7호만 렌더링 (지난 호는 /news/YYYY-MM-DD/ 페이지와 하단 아카이브 목록으로)
+const recentNews = sortedNews.slice(0, 7);
 const latestDate = sortedNews[0]?.data.date || '2026-09-01';
 
 const categories = ["All", "🤖 Models/Tools", "⚡ Dev/API", "🎓 Free Learning", "🌐 Ecosystem"];
@@ -106,7 +108,7 @@ const schemaJson = {
         <input 
           type="text" 
           id="news-search-input"
-          placeholder="Search past briefings (e.g. Claude, Gemini, NVIDIA, RAG, Python)..." 
+          placeholder="Search the last 7 editions (e.g. Claude, Gemini, NVIDIA, RAG, Python)..." 
           class="w-full pl-11 pr-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent shadow-xs transition-all"
         />
       </div>
@@ -117,7 +119,7 @@ const schemaJson = {
           <span>📅</span>
           <span>Date:</span>
         </span>
-        {sortedNews.map((news, idx) => (
+        {recentNews.map((news, idx) => (
           <button 
             type="button" 
             class={`date-filter-btn px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
@@ -135,7 +137,7 @@ const schemaJson = {
           type="button" 
           class="date-filter-btn px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all"
           data-date="ALL"
-          data-edition="All Past Archives"
+          data-edition="Last 7 editions"
         >
           📂 View All Archives
         </button>
@@ -162,7 +164,7 @@ const schemaJson = {
 
     <!-- News Cards Container -->
     <section class="mt-8 space-y-6" id="news-list-container">
-      {sortedNews.map((newsBlock) => (
+      {recentNews.map((newsBlock) => (
         newsBlock.data.items.map((item, index) => (
           <article 
             class="news-card rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm hover:border-blue-500/40 transition-all overflow-hidden"
@@ -296,7 +298,7 @@ const schemaJson = {
       <div id="no-search-results" class="hidden text-center py-16 px-4 rounded-3xl border border-dashed border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900">
         <span class="text-4xl">🔍</span>
         <h3 class="mt-3 text-lg font-bold text-slate-900 dark:text-white">No matching news found</h3>
-        <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Try searching for other keywords or select "View All Archives".</p>
+        <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Try searching for other keywords or select "Last 7 editions".</p>
       </div>
     </section>
   </div>
@@ -367,7 +369,7 @@ const schemaJson = {
           if (titleDate && activeDate !== 'ALL') {
             titleDate.innerText = `· ${activeDate}`;
           } else if (titleDate) {
-            titleDate.innerText = `· All Archives`;
+            titleDate.innerText = `· Last 7 editions`;
           }
 
           if (editionBadge && edition) {
