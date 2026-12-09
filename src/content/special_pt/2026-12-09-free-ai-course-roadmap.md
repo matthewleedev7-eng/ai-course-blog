@@ -3,7 +3,7 @@ title: "Vinte cursos gratuitos de IA: em que ordem fazer — do fim de semana de
 date: "2026-12-09"
 author: "Equipe editorial do AI Learning Log"
 category: "Guia de estudo"
-edition: "Guia #01"
+edition: "Guia de estudo #01"
 summary: "Cursos gratuitos de IA sobram, mas a ordem errada trava a maioria na primeira semana. Depois de comparar a ementa e a carga horária dos 20 cursos reunidos neste site, aqui estão três trilhas — um fim de semana de 8 horas (A), três semanas de base (B) e oito semanas de desenvolvimento (C) — e uma saída alternativa para cada ponto em que a pessoa emperra."
 sources:
   - name: "Anthropic - Prompt engineering interactive tutorial (GitHub)"
