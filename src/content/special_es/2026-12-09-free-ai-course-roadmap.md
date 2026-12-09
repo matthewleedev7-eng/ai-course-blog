@@ -58,7 +58,7 @@ keyFacts:
 
 ## Por qué importa el orden
 
-Cursos gratuitos de IA ya no escasean. Solo en este sitio hay 20. El más corto es un curso de prompts de 90 minutos; el más largo es CS229 de Stanford, un compromiso de un semestre entero. A los dos se les llama "aprender IA", y uno lleva más de veinte veces el tiempo del otro.
+Cursos gratuitos de IA ya no escasean. Los que reunimos en este sitio ya son suficientes. El más corto es un curso de prompts de 90 minutos; el más largo es CS229 de Stanford, un compromiso de un semestre entero. A los dos se les llama "aprender IA", y uno lleva más de veinte veces el tiempo del otro.
 
 Elegir mal el orden rompe dos cosas. Si empiezas por un curso que da por hecho que sabes programar, en la primera semana te atascas instalando cosas y no estudiando. Si repites tres veces lo que ya sabías, el interés se acaba antes que la dificultad. Por eso esta ruta se armó con tres preguntas: ¿el curso te pone las manos sobre algo que funciona desde el primer día?, ¿te da la base mínima que el siguiente curso supone?, ¿y hay algún lugar al que bajar cuando te trabas?
 
@@ -86,9 +86,9 @@ Un reparto cómodo es el curso 1 el sábado por la mañana, el 2 por la tarde y 
 
 El primero fija el vocabulario: en qué se diferencia la IA generativa del machine learning clásico, cómo un modelo de lenguaje elige el siguiente token, qué significa la IA responsable en la práctica. Si apruebas los cuestionarios, Google emite una insignia de habilidad. El segundo convierte los conceptos en aplicaciones. Sus 21 lecciones van de los fundamentos de un LLM a prompting, aplicaciones de chat, bases de datos vectoriales, generación aumentada por recuperación, ajuste fino, agentes y despliegue, cada una con código y un cuestionario. El tercero baja a lo que hay debajo: función de pérdida y descenso de gradiente, sobreajuste, precisión y exhaustividad, embeddings, todo con deslizadores y ejercicios en el navegador, de modo que algo queda aunque nunca escribas una fórmula.
 
-En este orden los cursos se solapan de forma útil. Los conceptos del primero reaparecen en las lecciones 1-3 del segundo, y los embeddings y la recuperación de las lecciones 9-12 del segundo son la misma historia que la sección de embeddings y recomendación del tercero. Volver a encontrarse una idea en otro formato es lo que la fija; una sola pasada por cada curso no lo consigue.
+En este orden los cursos se solapan de forma útil. Los conceptos del primero reaparecen en las lecciones 1-3 del segundo, y la aplicación de búsqueda con embeddings de la lección 8 del segundo es la misma historia que la sección de embeddings del tercero, mientras que la lección 15 sobre RAG construye una base de datos vectorial sobre esos embeddings. Volver a encontrarse una idea en otro formato es lo que la fija; una sola pasada por cada curso no lo consigue.
 
-Repartido en tres semanas son 13-15 horas por semana. La primera termina el curso 1 y empieza el 2; la segunda acaba el 2; la tercera es MLCC. Un aviso: las lecciones 11-12 sobre RAG y las 16-18 sobre ajuste fino concentran el código más denso del conjunto. Si te retrasas ahí, estira el plan a cuatro semanas en lugar de saltarlo.
+Repartido en tres semanas son 13-15 horas por semana. La primera termina el curso 1 y empieza el 2; la segunda acaba el 2; la tercera es MLCC. Un aviso: la lección 15 sobre RAG y la 18 sobre ajuste fino concentran el código más denso del conjunto. Si te retrasas ahí, estira el plan a cuatro semanas en lugar de saltarlo.
 
 ## Ruta C — la senda del desarrollador, ocho semanas o más
 
@@ -98,7 +98,7 @@ Repartido en tres semanas son 13-15 horas por semana. La primera termina el curs
 | 2 | Curso de NLP de Hugging Face | Unas 20 horas | Intermedio |
 | 3 | Stanford CS229 | 20 clases, un semestre completo | Avanzado |
 
-El primero construye redes neuronales a mano, sin framework. El vídeo uno escribe un motor de autograd escalar, micrograd, en Python puro; desde ahí se arma un modelo de lenguaje a nivel de carácter, un perceptrón multicapa y, al final, el propio GPT-2 preentrenado con Shakespeare. El segundo va en la dirección contraria, sobre herramientas ya hechas: cargar modelos y tokenizadores de la biblioteca Transformers, ajustar un clasificador de documentos, añadir reconocimiento de entidades, traducción, preguntas y respuestas y resumen, subir los pesos al Hub y publicar una demostración. En secuencia, los dos cursos emparejan el interior con el exterior: después de Karpathy sabes qué hace la biblioteca por ti.
+El primero construye redes neuronales a mano, sin framework. El vídeo uno escribe un motor de autograd escalar, micrograd, en Python puro; desde ahí se arma un modelo de lenguaje a nivel de carácter y un perceptrón multicapa, y al final montas tú mismo GPT, lo entrenas con Shakespeare y después reproduces GPT-2. El segundo va en la dirección contraria, sobre herramientas ya hechas: cargar modelos y tokenizadores de la biblioteca Transformers, ajustar un clasificador de documentos, añadir reconocimiento de entidades, traducción, preguntas y respuestas y resumen, subir los pesos al Hub y publicar una demostración. En secuencia, los dos cursos emparejan el interior con el exterior: después de Karpathy sabes qué hace la biblioteca por ti.
 
 CS229 va al final por una razón. Cubre la ecuación normal de la regresión lineal, los multiplicadores de Lagrange y el truco del kernel en las SVM, la dimensión VC, el PCA y las ecuaciones de Bellman del aprendizaje por refuerzo a nivel de demostración. Si lo tomas primero, copias el código de Karpathy sin saber por qué tiene esa forma. Si lo tomas después de haber tocado el código, cada fórmula se lee como la explicación de una escena que ya viste. Dos cursos de 20 horas más un semestre son la razón por la que esta ruta arranca en ocho semanas.
 
@@ -122,11 +122,11 @@ Una ruta se demuestra en el primer muro. La nota de "a quién va dirigido" de ca
 
 **Cuando la parte de etiquetas XML del tutorial de Anthropic te deja mirando un prompt en blanco.** Baja al curso de prompts de ChatGPT de DeepLearning.AI. Noventa minutos de vídeo y código corto vuelven a presentar la misma idea; si aun así no cuaja, toma un solo módulo de 15-40 minutos de OpenAI Academy y aísla un concepto.
 
-**Cuando las lecciones de RAG (11-12) de Microsoft superan tu código.** Salta a los capítulos 1-2 de Hugging Face NLP. Haz funcionar preguntas y respuestas y clasificación de documentos con una sola llamada a pipeline() para que "recuperar y luego enganchar" pase a ser algo que hiciste con las manos. La configuración de la base de datos vectorial asusta mucho menos a la vuelta.
+**Cuando la lección de RAG (15) de Microsoft supera tu código.** Salta a los capítulos 1-2 de Hugging Face NLP. Haz funcionar preguntas y respuestas y clasificación de documentos con una sola llamada a pipeline() para que "recuperar y luego enganchar" pase a ser algo que hiciste con las manos. La configuración de la base de datos vectorial asusta mucho menos a la vuelta.
 
 **Cuando micrograd, el primer vídeo de Karpathy, te derrota.** Baja a Kaggle Intro to ML y recupera la sensación de sacarle un modelo a los datos con pandas y scikit-learn; luego pasa por las secciones de redes neuronales y retropropagación de MLCC y vuelve. Derivar la retropropagación a mano solo tiene sentido después de haber ejecutado un modelo una vez.
 
-**Cuando la probabilidad y el álgebra lineal de CS229 te derrotan.** Ve a MLCC. Explica lo mismo en coreano, con deslizadores y ejercicios en vez de demostraciones. Si aun así no alcanza, las semanas de incertidumbre y aprendizaje de CS50 AI lo retoman en Python.
+**Cuando la probabilidad y el álgebra lineal de CS229 te derrotan.** Ve a MLCC. Explica lo mismo con deslizadores y ejercicios en vez de demostraciones. Si aun así no alcanza, las semanas de incertidumbre y aprendizaje de CS50 AI lo retoman en Python.
 
 **Cuando el ajuste fino con Trainer del capítulo 3 de Hugging Face te derrota.** Cubre el hueco de Python con AI Python for Beginners de DeepLearning.AI, unas cuatro horas, y vuelve. Fast.ai es una entrada alternativa legítima que funciona de arriba abajo, pero ocho sesiones a 5-10 horas por semana cuestan mucho a quien anda escaso de tiempo.
 

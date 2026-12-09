@@ -58,7 +58,7 @@ keyFacts:
 
 ## Why the order matters
 
-Free AI courses are no longer scarce. This site alone curates 20 of them. The shortest is a 90-minute prompt course; the longest is Stanford's CS229, a full-semester commitment. Both are called "learning AI," and one takes more than twenty times as long as the other.
+Free AI courses are no longer scarce. Even the list we track here is more than enough. The shortest is a 90-minute prompt course; the longest is Stanford's CS229, a full-semester commitment. Both are called "learning AI," and one takes more than twenty times as long as the other.
 
 Pick the wrong order and two things break. Start with a course that assumes you can code, and you stall in week one on installation rather than on the material. Repeat concepts you already know three times, and interest runs out before difficulty does. So this roadmap was built on three questions: does the course put your hands on something you can see working right away; does it supply the minimum background the next course assumes; and is there somewhere to step down to when you get stuck.
 
@@ -86,9 +86,9 @@ A comfortable split is course 1 on Saturday morning, course 2 that afternoon, an
 
 The first is where vocabulary gets fixed: how generative AI differs from classical machine learning, how a language model picks the next token, what responsible AI means in practice. Pass the quizzes and Google issues a skill badge. The second turns concepts into applications. Its 21 lessons run from LLM basics through prompting, chat apps, vector databases, retrieval-augmented generation, fine-tuning, agents, and deployment, each with code samples and a quiz. The third goes underneath all of it — loss functions and gradient descent, overfitting, precision and recall, embeddings — through sliders and browser exercises that leave something behind even if you never write a formula.
 
-Taken in this order, the courses overlap usefully. The concepts from course 1 reappear in lessons 1-3 of course 2, and the embeddings and retrieval in lessons 9-12 of course 2 are the same story as the embeddings and recommendation section of course 3. Meeting an idea a second time through a different medium is what makes it stick; a single pass through each course does not.
+Taken in this order, the courses overlap usefully. The concepts from course 1 reappear in lessons 1-3 of course 2, and the embeddings and retrieval app in lesson 8 of course 2 is the same story as the embeddings section of course 3, while the RAG lesson (15) builds a vector database on top of those embeddings. Meeting an idea a second time through a different medium is what makes it stick; a single pass through each course does not.
 
-Spread across three weeks, that is 13-15 hours a week. Week one finishes course 1 and starts course 2; week two finishes course 2; week three is MLCC. One warning: lessons 11-12 on RAG and 16-18 on fine-tuning are the densest code in the set. If you fall behind there, stretch the plan to four weeks rather than skipping.
+Spread across three weeks, that is 13-15 hours a week. Week one finishes course 1 and starts course 2; week two finishes course 2; week three is MLCC. One warning: lesson 15 on RAG and lesson 18 on fine-tuning are the densest code in the set. If you fall behind there, stretch the plan to four weeks rather than skipping.
 
 ## Track C — the developer path, eight weeks and up
 
@@ -98,7 +98,7 @@ Spread across three weeks, that is 13-15 hours a week. Week one finishes course 
 | 2 | Hugging Face NLP Course | About 20 hours | Intermediate |
 | 3 | Stanford CS229 | 20 lectures, a full semester | Advanced |
 
-The first builds neural networks bare-handed, without a framework. Video one writes a scalar autograd engine, micrograd, in plain Python; from there you build a character-level language model, a multilayer perceptron, and finally GPT-2 itself, pretrained on Shakespeare. The second works from the opposite direction, on top of finished tools: load models and tokenizers from the Transformers library, fine-tune a document classifier, attach named-entity recognition, translation, question answering and summarization, push the weights to the Hub, and put up a demo. In sequence, the two courses pair the inside with the outside — after Karpathy you know what the library is doing for you.
+The first builds neural networks bare-handed, without a framework. Video one writes a scalar autograd engine, micrograd, in plain Python; from there you build a character-level language model, a multilayer perceptron, then assemble GPT yourself, train it on Shakespeare, and finally reproduce GPT-2. The second works from the opposite direction, on top of finished tools: load models and tokenizers from the Transformers library, fine-tune a document classifier, attach named-entity recognition, translation, question answering and summarization, push the weights to the Hub, and put up a demo. In sequence, the two courses pair the inside with the outside — after Karpathy you know what the library is doing for you.
 
 CS229 goes last for one reason. It covers the normal equation for linear regression, Lagrange multipliers and the kernel trick for SVMs, VC dimension, PCA, and the Bellman equations of reinforcement learning at the level of proof. Take it first and you copy Karpathy's code without knowing why it is shaped that way. Take it after you have handled the code yourself, and every formula reads as an explanation of a scene you have already seen. Two 20-hour courses plus a semester is why this track starts at eight weeks.
 
@@ -122,11 +122,11 @@ A roadmap proves itself at the first wall. The "who this is for" note on each co
 
 **When the XML-tag section of Anthropic's tutorial leaves you staring at a blank prompt.** Drop to DeepLearning.AI's ChatGPT prompt course. Ninety minutes of video and short code meets the same idea a second time; if that still does not land, take a single 15-40 minute module from OpenAI Academy and isolate one concept.
 
-**When the RAG lessons (11-12) in Microsoft's course outrun your code.** Jump to chapters 1-2 of Hugging Face NLP. Get question answering and document classification working with a single pipeline() call first, so "retrieve, then attach" becomes something you have done by hand. The vector database setup looks far less intimidating on the way back.
+**When the RAG lesson (15) in Microsoft's course outruns your code.** Jump to chapters 1-2 of Hugging Face NLP. Get question answering and document classification working with a single pipeline() call first, so "retrieve, then attach" becomes something you have done by hand. The vector database setup looks far less intimidating on the way back.
 
 **When micrograd, video one of Karpathy, defeats you.** Step down to Kaggle Intro to ML and rebuild the feel of getting a model out of data with pandas and scikit-learn, then pass through the neural network and backpropagation sections of MLCC before returning. Differentiating backpropagation by hand only means something after you have run a model once.
 
-**When the probability and linear algebra in CS229 defeat you.** Go to MLCC. It explains the same material in Korean, with sliders and exercises instead of proofs. If that is still not enough, CS50 AI's uncertainty and learning weeks pick it up again in Python.
+**When the probability and linear algebra in CS229 defeat you.** Go to MLCC. It explains the same material with sliders and exercises instead of proofs. If that is still not enough, CS50 AI's uncertainty and learning weeks pick it up again in Python.
 
 **When the Trainer fine-tuning in Hugging Face chapter 3 defeats you.** Fill the Python gap with DeepLearning.AI's AI Python for Beginners, about four hours, then come back. Fast.ai is a legitimate alternative entrance that works top-down, but eight sessions at 5-10 hours a week is a hard sell for anyone short on time.
 
