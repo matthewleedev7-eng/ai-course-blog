@@ -46,6 +46,7 @@ Scout/Verifier/Writer 다중 에이전트 파이프라인은 **2026-12-08부로 
 |---|---|---|
 | 정오의 AI 브리핑 | 매일 12:00 | `content/YYYY-MM-DD-news-NN` |
 | Matt's Find | 월·수·금 10:30 | `content/YYYY-MM-DD-special-NN` |
+| 학습 가이드 | 비정기 (사용자 주제 승인) | `content/YYYY-MM-DD-guide-NN` |
 
 - Manager는 위 시각 전후 30분에는 자신의 PR을 머지하지 않습니다.
 - 편 번호는 피클이 부여하는 번호가 공식 번호입니다 (12/07 기준 뉴스 #22, Matt's Find #08).
@@ -81,11 +82,12 @@ gh pr create --base main
 1. **빌드**: `npm run build` 성공
 2. **포맷**: 아래 뉴스·특집 표준 포맷 준수, 4개 언어 구조 동일
    - `relatedCourse`는 선택 항목. 없으면 통과, 있으면 실제 존재하는 강의인지 확인
-3. **4개 언어**: 뉴스와 Matt's Find 모두 ko/en/es/pt 4개 파일
+3. **4개 언어**: 뉴스·Matt's Find·학습 가이드 모두 ko/en/es/pt 4개 파일
 4. **출처**: `sourceUrl`이 기사 직접 링크인지 (홈·카테고리 URL 금지), 링크 응답 정상인지
 5. **중복**: 최근 발행분과 같은 사건·URL 중복 없음
 6. **신선도**: 뉴스는 최근 24~48시간 내 보도
 7. **품질**: 원문 장문 인용 없음, 자체 해설(takeaway) 충실
+   - 학습 가이드: 강의 분량·레벨·레슨 번호 등 사실 서술을 `src/content/courses/*.md`와 각 강의 공식 페이지에 대조, 수강 후기 아님 고지 확인
 8. **범위**: `src/content/**` 밖의 파일 변경 없음
 
 ---
@@ -135,9 +137,26 @@ edition: "Matt's Find #08"
 ```
 - **금지**: "매트의 발견" 등 다른 표기
 - **허용**: "주간 인사이트" (별도 카테고리)
+- **허용**: "학습 가이드" (별도 카테고리, 아래 참고)
 - **4개 언어 필수**: `src/content/special{,_en,_es,_pt}/YYYY-MM-DD-<slug>.md`
 - `sources` 필드 필수 (비어 있으면 빌드 실패)
 - 인포그래픽은 프론트매터 직후, 첫 섹션 앞에 배치
+
+## 학습 가이드 (2026-12-09 사용자 승인)
+
+강의를 비교해 학습 순서·분기를 안내하는 상시형 원본 글입니다. 저장 위치와 필수 필드는 Matt's Find와 같습니다.
+
+```
+ko: category: "학습 가이드"       edition: "학습 가이드 #01"
+en: category: "Study Guide"       edition: "Study Guide #01"
+es: category: "Guía de estudio"   edition: "Guía de estudio #01"
+pt: category: "Guia de estudo"    edition: "Guia de estudo #01"
+```
+- edition 형식: `<언어별 category> #[번호]`, 4개 언어 같은 번호. 번호는 Matt's Find와 별개로 매깁니다.
+- 발행은 비정기이며 주제는 사용자가 승인합니다.
+- **수강 후기 아님 고지 필수**: 직접 수강하지 않은 강의는 "공개 정보·공식 페이지를 대조해 작성"했다고 글 말미에 밝힙니다. 수강한 것처럼 읽히는 문장 금지.
+- **수치는 강의 정보와 일치**: 강의 분량·레벨은 `src/content/courses/*.md`의 `duration`·`level`과 같아야 합니다. 새로 합산한 값은 `keyFacts`에 `basis: estimate`로 표시합니다.
+- 내부 강의 링크는 4개 언어 모두 페이지가 있을 때만 넣습니다.
 
 ---
 
