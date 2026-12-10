@@ -23,7 +23,7 @@ export async function GET(context: any) {
       title: `${edition.data.title} - ${edition.data.edition}`,
       pubDate: new Date(`${edition.data.date}T12:00:00+09:00`),
       description: edition.data.description || `${edition.data.date} 정오의 AI 핵심 브리핑 5선`,
-      link: `/news/`,
+      link: `/news/${edition.data.date}/`,
       content: itemsHtml,
     };
   });

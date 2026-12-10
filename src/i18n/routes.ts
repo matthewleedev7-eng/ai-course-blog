@@ -42,6 +42,7 @@ export function localizedHref(lang: Lang, path: string): string {
 /** 번역이 없는 페이지에서 같은 언어의 유효한 상위 페이지로 내려간다. */
 function fallbackPath(path: string): string {
   if (path.startsWith('/special/')) return '/special';
+  if (path.startsWith('/news/')) return '/news';
   // 강의 목록은 각 언어의 홈(/)이 목록 역할을 한다. (별도 /courses 목록 페이지 없음)
   return '/';
 }
@@ -58,7 +59,7 @@ type AvailablePaths = Record<Lang, Set<string>>;
 let cache: Promise<AvailablePaths> | null = null;
 
 async function buildAvailablePaths(): Promise<AvailablePaths> {
-  const [coursesKo, coursesEn, coursesEs, coursesPt, specialKo, specialEn, specialEs, specialPt] =
+  const [coursesKo, coursesEn, coursesEs, coursesPt, specialKo, specialEn, specialEs, specialPt, newsKo, newsEn, newsEs, newsPt] =
     await Promise.all([
       getCollection('courses'),
       getCollection('courses_en'),
@@ -68,20 +69,30 @@ async function buildAvailablePaths(): Promise<AvailablePaths> {
       getCollection('special_en'),
       getCollection('special_es'),
       getCollection('special_pt'),
+      getCollection('news'),
+      getCollection('news_en'),
+      getCollection('news_es'),
+      getCollection('news_pt'),
     ]);
 
-  const make = (courses: { id: string }[], specials: { id: string }[], extra: string[] = []) => {
+  const make = (
+    courses: { id: string }[],
+    specials: { id: string }[],
+    news: { data: { date: string } }[],
+    extra: string[] = [],
+  ) => {
     const set = new Set<string>([...SHARED_PAGES, ...extra]);
     for (const c of courses) set.add(`/courses/${c.id}`);
     for (const s of specials) set.add(`/special/${s.id}`);
+    for (const n of news) set.add(`/news/${n.data.date}`);
     return set;
   };
 
   return {
-    ko: make(coursesKo, specialKo, KO_ONLY_PAGES),
-    en: make(coursesEn, specialEn),
-    es: make(coursesEs, specialEs),
-    pt: make(coursesPt, specialPt),
+    ko: make(coursesKo, specialKo, newsKo, KO_ONLY_PAGES),
+    en: make(coursesEn, specialEn, newsEn),
+    es: make(coursesEs, specialEs, newsEs),
+    pt: make(coursesPt, specialPt, newsPt),
   };
 }
 
