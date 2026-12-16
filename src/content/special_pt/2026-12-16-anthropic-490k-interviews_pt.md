@@ -16,19 +16,15 @@ keyFacts:
   - label: "Escala do estudo"
     value: "490.074 entrevistas · 180 países · 187.098 publicadas"
     detail: "Recrutamento através de uma janela pop-up no Claude entre 29 de setembro e 7 de outubro de 2026; cada entrevista durou cerca de 15 minutos com nove perguntas. O tempo total de conversa ultrapassa 14 anos"
-    basis: "vendor-reported"
   - label: "A divisão no que se pede"
     value: "Países de rendimento alto: IA mais segura · Países de rendimento baixo: acesso mais barato"
     detail: "O pedido de segurança cresce com o rendimento do país (r=0,886); a queixa de que a IA é demasiado cara cresce à medida que o rendimento desce (r=-0,894). Uma IA mais segura esteve entre os três principais pedidos nas 12 regiões"
-    basis: "vendor-reported"
   - label: "Experiência própria face à dos outros"
     value: "Anedotas económicas próprias: 76% positivas · sobre outros: 82% negativas"
     detail: "Com base em 22.285 anedotas sobre a própria situação e 9.062 sobre pessoas próximas. Perguntado o que a IA não deveria tocar, o mais citado foi o emprego, a amizade e as artes"
-    basis: "vendor-reported"
   - label: "Limitações"
     value: "Apenas utilizadores do Claude · não representativo · viés de autosseleção"
     detail: "Só foram entrevistadas pessoas do Claude e do Claude Code que se voluntariaram, pelo que não deve ser lido como opinião pública. As categorias e etiquetas foram atribuídas pelo Claude e podem conter erros"
-    basis: "stated"
 ---
 
 ## Contexto: não um benchmark, mas perguntar diretamente às pessoas

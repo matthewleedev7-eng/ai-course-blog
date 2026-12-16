@@ -16,19 +16,15 @@ keyFacts:
   - label: "Study scale"
     value: "490,074 interviews · 180 countries · 187,098 made public"
     detail: "Recruited through a Claude pop-up from September 29 to October 7, 2026; each interview ran about 15 minutes across nine questions. Total talking time exceeds 14 years"
-    basis: "vendor-reported"
   - label: "The split in what people ask for"
     value: "Higher-income countries: safer AI · Lower-income countries: cheaper access"
     detail: "Safety requests rose with national income (r=0.886); complaints that AI is too expensive rose as income fell (r=-0.894). Safer AI was a top-three request in all 12 regions"
-    basis: "vendor-reported"
   - label: "Own experience vs. those around them"
     value: "Own economic anecdotes 76% positive · anecdotes about others 82% negative"
     detail: "Based on 22,285 anecdotes about respondents' own circumstances and 9,062 about people around them. Asked what AI should leave untouched, people most often said jobs, friendships, and the arts"
-    basis: "vendor-reported"
   - label: "Limitations"
     value: "Claude users only · not representative · self-selection bias"
     detail: "Only people on Claude and Claude Code who opted in were interviewed, so this must not be read as public opinion. Categories and tags were assigned by Claude and may contain errors"
-    basis: "stated"
 ---
 
 ## Background: Not a benchmark, but a record of asking people directly
