@@ -46,7 +46,7 @@ Scout/Verifier/Writer 다중 에이전트 파이프라인은 **2026-12-08부로 
 | 콘텐츠 | 주기 | 브랜치 규칙 |
 |---|---|---|
 | 정오의 AI 브리핑 | 매일 | `content/YYYY-MM-DD-news-NN` |
-| Matt's Find | 비정기 | `content/YYYY-MM-DD-special-NN` |
+| Matt's Find | 월·수·금 | `content/YYYY-MM-DD-special-NN` |
 | 학습 가이드 | 비정기 (사용자 주제 승인) | `content/YYYY-MM-DD-guide-NN` |
 
 - 발행 시각은 정해져 있지 않습니다.
@@ -128,7 +128,7 @@ date: "2026-12-07"
 스페인어 (news_es):   title: "Boletín AI Mediodía"
 포르투갈어 (news_pt): title: "Boletim IA Meio-dia"
 ```
-- 파일 경로: `src/content/news{,_en,_es,_pt}/YYYY-MM-DD-noon.md`
+- 파일 경로: ko는 `src/content/news/YYYY-MM-DD-noon.md`, 번역본은 `src/content/news_{en,es,pt}/YYYY-MM-DD-noon_{en,es,pt}.md`
 - 파일은 YAML 프론트매터만 포함, 추가 본문 텍스트 금지
 
 ## 항목(items) 필드
@@ -146,7 +146,7 @@ edition: "Matt's Find #08"
 - **금지**: "매트의 발견" 등 다른 표기
 - **허용**: "주간 인사이트" (별도 카테고리)
 - **허용**: "학습 가이드" (별도 카테고리, 아래 참고)
-- **4개 언어 필수**: `src/content/special{,_en,_es,_pt}/YYYY-MM-DD-<slug>.md`
+- **4개 언어 필수**: ko는 `src/content/special/YYYY-MM-DD-<slug>.md`, 번역본은 `src/content/special_{en,es,pt}/YYYY-MM-DD-<slug>_{en,es,pt}.md`
 - `sources` 필드 필수 (비어 있으면 빌드 실패)
 - 인포그래픽은 프론트매터 직후, 첫 섹션 앞에 배치
 
