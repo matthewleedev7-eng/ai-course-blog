@@ -4,10 +4,14 @@ date: "2026-12-28"
 author: "Equipo editorial de AI Learning Log"
 category: "Matt's Find"
 edition: "Matt's Find #17"
-summary: "El 27 de diciembre, Google DeepMind dijo que ha empezado a desplegar barreras dedicadas de criptoanálisis en sus últimos modelos Gemini, Carbon y Neon. El objetivo son las solicitudes que rompen esquemas criptográficos de uso generalizado, debilitan los supuestos de dureza en los que se apoyan o reducen las brechas entre clases de complejidad de formas que afectan a la criptografía. Portar código a criptografía poscuántica, las revisiones de seguridad, el estudio con libros de texto y generar y comprobar pruebas siguen permitidos. Es el tercer laboratorio importante que traza la misma línea desde el aviso estadounidense del 2 de diciembre sobre la migración poscuántica, y la brecha entre la redacción de la política y los rechazos reales es la pregunta abierta."
+summary: "El 27 de diciembre, Google DeepMind dijo que ha empezado a desplegar barreras dedicadas de criptoanálisis en sus últimos modelos Gemini, Carbon y Neon. El objetivo son las solicitudes que rompen esquemas criptográficos de uso generalizado, debilitan los supuestos de dureza en los que se apoyan o reducen las brechas entre clases de complejidad de formas que afectan a la criptografía. Portar código a criptografía poscuántica, las revisiones de seguridad, el estudio con libros de texto y generar y comprobar pruebas siguen permitidos. Es el tercer laboratorio importante, después de Anthropic (8 de diciembre) y OpenAI (17 de diciembre), que traza la misma línea desde el aviso estadounidense del 2 de diciembre sobre la migración poscuántica, y la brecha entre la redacción de la política y los rechazos reales es la pregunta abierta."
 sources:
   - name: "Google DeepMind - Dedicated cryptanalysis safeguards for Gemini"
     url: "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"
+  - name: "Anthropic - Usage Policy"
+    url: "https://www.anthropic.com/legal/aup"
+  - name: "OpenAI - Usage Policies"
+    url: "https://openai.com/en-GB/policies/usage-policies/"
 tags: ["Google DeepMind", "Gemini", "criptoanálisis", "criptografía poscuántica", "barreras", "política"]
 featured: true
 keyFacts:
@@ -57,7 +61,7 @@ También persiste la incertidumbre en la aplicación. DeepMind reconoce que las 
 
 **Indica el alcance de modelos con precisión.** Los modelos nombrados en el anuncio son Carbon y Neon. Escribir que todo Gemini está cubierto exagera la afirmación.
 
-**Declara primero tu dirección en tu propio trabajo.** Para revisiones de seguridad o trabajo de migración, nombrar el propósito defensivo en la solicitud debería reducir los rechazos falsos. La investigación que toca supuestos de dureza debería planificar posibles rechazos.
+**Declara primero tu dirección en tu propio trabajo.** Para revisiones de seguridad o trabajo de migración, nombrar el propósito defensivo podría reducir los rechazos falsos, aunque los criterios reales de rechazo no se han publicado. La investigación que toca supuestos de dureza debería planificar posibles rechazos.
 
 **Vigila la revisión real de la política.** El anuncio combina una promesa con un despliegue. Cuándo entra realmente la redacción sobre criptografía en la política de uso prohibido, y en qué forma, es el siguiente punto de control.
 

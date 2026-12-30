@@ -4,10 +4,14 @@ date: "2026-12-28"
 author: "Equipe editorial do AI Learning Log"
 category: "Matt's Find"
 edition: "Matt's Find #17"
-summary: "Em 27 de dezembro, o Google DeepMind disse que começou a implantar barreiras dedicadas de criptoanálise em seus modelos Gemini mais recentes, Carbon e Neon. O alvo são pedidos que quebram esquemas criptográficos amplamente usados, enfraquecem as suposições de dificuldade em que eles se apoiam ou reduzem as lacunas entre classes de complexidade de formas que afetam a criptografia. Portar código para criptografia pós-quântica, revisões de segurança, estudo com livros didáticos e gerar e verificar provas continuam permitidos. É o terceiro grande laboratório a traçar a mesma linha desde o aviso dos EUA de 2 de dezembro sobre a migração pós-quântica, e a lacuna entre a redação da política e as recusas reais é a questão em aberto."
+summary: "Em 27 de dezembro, o Google DeepMind disse que começou a implantar barreiras dedicadas de criptoanálise em seus modelos Gemini mais recentes, Carbon e Neon. O alvo são pedidos que quebram esquemas criptográficos amplamente usados, enfraquecem as suposições de dificuldade em que eles se apoiam ou reduzem as lacunas entre classes de complexidade de formas que afetam a criptografia. Portar código para criptografia pós-quântica, revisões de segurança, estudo com livros didáticos e gerar e verificar provas continuam permitidos. É o terceiro grande laboratório, depois da Anthropic (8 de dezembro) e da OpenAI (17 de dezembro), a traçar a mesma linha desde o aviso dos EUA de 2 de dezembro sobre a migração pós-quântica, e a lacuna entre a redação da política e as recusas reais é a questão em aberto."
 sources:
   - name: "Google DeepMind - Dedicated cryptanalysis safeguards for Gemini"
     url: "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"
+  - name: "Anthropic - Usage Policy"
+    url: "https://www.anthropic.com/legal/aup"
+  - name: "OpenAI - Usage Policies"
+    url: "https://openai.com/en-GB/policies/usage-policies/"
 tags: ["Google DeepMind", "Gemini", "criptoanálise", "criptografia pós-quântica", "barreiras", "política"]
 featured: true
 keyFacts:
@@ -57,7 +61,7 @@ A incerteza na aplicação também permanece. O DeepMind reconhece que barreiras
 
 **Indique o alcance dos modelos com precisão.** Os modelos nomeados no anúncio são Carbon e Neon. Escrever que todo o Gemini está coberto exagera a afirmação.
 
-**Declare primeiro sua direção no seu próprio trabalho.** Para revisões de segurança ou trabalho de migração, nomear o propósito defensivo no pedido deve reduzir recusas falsas. Pesquisas que tocam suposições de dificuldade devem planejar possíveis recusas.
+**Declare primeiro sua direção no seu próprio trabalho.** Para revisões de segurança ou trabalho de migração, nomear o propósito defensivo pode reduzir recusas falsas, embora os critérios reais de recusa não tenham sido publicados. Pesquisas que tocam suposições de dificuldade devem planejar possíveis recusas.
 
 **Acompanhe a revisão real da política.** O anúncio combina uma promessa com uma implantação. Quando a redação sobre criptografia entrar de fato na política de uso proibido, e em que forma, é o próximo ponto de verificação.
 
