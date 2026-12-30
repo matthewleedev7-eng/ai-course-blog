@@ -4,10 +4,14 @@ date: "2026-12-28"
 author: "AI Learning Log 편집팀"
 category: "Matt's Find"
 edition: "Matt's Find #17"
-summary: "12월 27일 Google DeepMind는 최신 Gemini 모델 Carbon과 Neon에 암호분석 전용 가드레일을 배포하기 시작했다고 밝혔다. 널리 쓰이는 암호 체계를 깨는 요청, 그 체계가 기대는 난이도 가정을 약화시키는 연구, 암호에 영향을 주는 방식으로 복잡도 등급 간 간격을 줄이는 작업이 차단 대상이다. 반면 양자내성암호로의 코드 이식, 보안 검토, 교과서 수준의 암호학 학습, 수학 증명 생성·검증은 계속 허용된다. 12월 2일 미국 정부의 양자내성암호 전환 권고 이후 세 번째 대형 연구소가 같은 선을 그은 셈이며, 정책 문구와 실제 거부 범위 사이의 간격이 남은 쟁점이다."
+summary: "12월 27일 Google DeepMind는 최신 Gemini 모델 Carbon과 Neon에 암호분석 전용 가드레일을 배포하기 시작했다고 밝혔다. 널리 쓰이는 암호 체계를 깨는 요청, 그 체계가 기대는 난이도 가정을 약화시키는 연구, 암호에 영향을 주는 방식으로 복잡도 등급 간 간격을 줄이는 작업이 차단 대상이다. 반면 양자내성암호로의 코드 이식, 보안 검토, 교과서 수준의 암호학 학습, 수학 증명 생성·검증은 계속 허용된다. 12월 2일 미국 정부의 양자내성암호 전환 권고 이후 Anthropic(12월 8일)과 OpenAI(12월 17일)에 이어 세 번째 대형 연구소가 같은 선을 그은 셈이며, 정책 문구와 실제 거부 범위 사이의 간격이 남은 쟁점이다."
 sources:
   - name: "Google DeepMind - Dedicated cryptanalysis safeguards for Gemini"
     url: "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"
+  - name: "Anthropic - Usage Policy"
+    url: "https://www.anthropic.com/legal/aup"
+  - name: "OpenAI - Usage Policies"
+    url: "https://openai.com/en-GB/policies/usage-policies/"
 tags: ["Google DeepMind", "Gemini", "암호분석", "양자내성암호", "가드레일", "정책"]
 featured: true
 keyFacts:
@@ -57,7 +61,7 @@ DeepMind는 생성형 AI 금지 사용 정책을 고쳐, 널리 쓰이는 암호
 
 **모델 범위를 정확히 적는다.** 발표 시점에 이름이 오른 모델은 Carbon과 Neon이다. Gemini 전체에 적용된다고 쓰면 과장이 된다.
 
-**자기 업무에서는 방향을 먼저 밝힌다.** 보안 검토나 이식 작업이라면 목적이 방어임을 요청에 명시하는 편이 오거부를 줄인다. 반대로 난이도 가정을 건드리는 연구는 거부 가능성을 전제로 대안을 준비해야 한다.
+**자기 업무에서는 방향을 먼저 밝힌다.** 보안 검토나 이식 작업이라면 목적이 방어임을 명시하는 편이 오거부를 줄일 수 있으나, 실제 거부 기준은 공개되지 않았다. 반대로 난이도 가정을 건드리는 연구는 거부 가능성을 전제로 대안을 준비해야 한다.
 
 **정책 문구의 실제 개정을 확인한다.** 발표는 예고와 배포 시작을 함께 담고 있다. 금지 사용 정책에 암호 문구가 실제로 들어가는 시점과 표현이 다음 확인 지점이다.
 

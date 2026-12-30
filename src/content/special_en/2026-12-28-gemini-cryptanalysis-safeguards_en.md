@@ -4,10 +4,14 @@ date: "2026-12-28"
 author: "AI Learning Log Editors"
 category: "Matt's Find"
 edition: "Matt's Find #17"
-summary: "On December 27, Google DeepMind said it has started rolling out dedicated cryptanalysis safeguards on its latest Gemini models, Carbon and Neon. Requests that break widely used cryptographic schemes, weaken the hardness assumptions they rest on, or narrow complexity-class gaps in ways that affect cryptography are the target. Porting code to post-quantum cryptography, security reviews, textbook study, and generating and checking proofs stay allowed. It is the third major lab to draw the same line since the December 2 US advisory on post-quantum migration, and the gap between policy wording and actual refusals is the open question."
+summary: "On December 27, Google DeepMind said it has started rolling out dedicated cryptanalysis safeguards on its latest Gemini models, Carbon and Neon. Requests that break widely used cryptographic schemes, weaken the hardness assumptions they rest on, or narrow complexity-class gaps in ways that affect cryptography are the target. Porting code to post-quantum cryptography, security reviews, textbook study, and generating and checking proofs stay allowed. It is the third major lab, after Anthropic (December 8) and OpenAI (December 17), to draw the same line since the December 2 US advisory on post-quantum migration, and the gap between policy wording and actual refusals is the open question."
 sources:
   - name: "Google DeepMind - Dedicated cryptanalysis safeguards for Gemini"
     url: "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"
+  - name: "Anthropic - Usage Policy"
+    url: "https://www.anthropic.com/legal/aup"
+  - name: "OpenAI - Usage Policies"
+    url: "https://openai.com/en-GB/policies/usage-policies/"
 tags: ["Google DeepMind", "Gemini", "cryptanalysis", "post-quantum cryptography", "guardrails", "policy"]
 featured: true
 keyFacts:
@@ -57,7 +61,7 @@ Enforcement uncertainty remains as well. DeepMind acknowledges that dual-use gua
 
 **State the model scope precisely.** The models named at announcement are Carbon and Neon. Writing that all of Gemini is covered overstates the claim.
 
-**State your direction first in your own work.** For security reviews or migration work, naming the defensive purpose in the request should reduce false refusals. Research touching hardness assumptions should plan for refusals.
+**State your direction first in your own work.** For security reviews or migration work, naming the defensive purpose may reduce false refusals, though the actual refusal criteria have not been published. Research touching hardness assumptions should plan for refusals.
 
 **Watch the actual policy revision.** The announcement pairs a promise with a rollout. When the cryptography wording actually enters the prohibited-use policy, and in what form, is the next checkpoint.
 
